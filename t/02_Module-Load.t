@@ -303,8 +303,12 @@ subtest 'complex' => sub{
 };
 
 subtest 'dumpxs' => sub{
-    unless ( $Config::Config{usedl} ) {
-      plan skip_all => 'Statically linked perl';
+    # Skip when Data::Dumper is linked statically, because _reset then
+    # deletes Data::Dumper::bootstrap, which perl only defines at startup,
+    # so the reloaded Data::Dumper falls back to pure Perl and has no Dumpxs.
+    if ( !$Config::Config{usedl}
+      or $Config::Config{static_ext} =~ m{\bData/Dumper\b} ) {
+      plan skip_all => 'Data::Dumper is statically linked';
     }
     _test('use Module::Load;
 	    load("Data::Dumper","Dumper","DumperX");
