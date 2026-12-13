@@ -110,8 +110,8 @@ sub _to_file{
 
     ## trailing blanks ignored by default. [rt #69886]
     my @parts = split /::|'/, $_, -1;
-    ## make sure that we can't hop out of @INC
-    shift @parts if @parts && !$parts[0];
+    ## make sure that we can't hop out of @INC: no leading empty element
+    shift @parts while @parts && !length $parts[0];
 
     ### because of [perl #19213], see caveats ###
     my $file = $^O eq 'MSWin32'
