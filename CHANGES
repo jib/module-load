@@ -1,3 +1,8 @@
+0.38    Sun 13 Dec 21:42:47 GMT 2026
+* Fixed typos (https://github.com/jib/module-load/pull/8)
+* Fix the dumpxs subtest, which fails when perl links Data::Dumper statically
+  (https://github.com/jib/module-load/pull/9)
+
 0.36    Tue Sep 29 11:55:01 BST 2020
 * Fixed E<gt> in POD (https://github.com/jib/module-load/pull/6)
 * Make Module-Load strict compliant (https://github.com/jib/module-load/pull/7)
