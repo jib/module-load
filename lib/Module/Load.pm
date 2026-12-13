@@ -52,14 +52,18 @@ sub autoload(*;@){
 sub load_remote($$;@){
     my ($dst, $src, @exp) = @_;
 
-    eval "package $dst;Module::Load::load('$src', qw/@exp/);";
+    $dst =~ /\A(?:::)?\w+(?:(?:::|')\w+)*\z/
+        or die "Module::Load: invalid package name '$dst'\n";
+    eval "package $dst;Module::Load::load(\$src, \@exp);";
     $@ && die "$@";
 }
 
 sub autoload_remote($$;@){
     my ($dst, $src, @exp) = @_;
 
-    eval "package $dst;Module::Load::autoload('$src', qw/@exp/);";
+    $dst =~ /\A(?:::)?\w+(?:(?:::|')\w+)*\z/
+        or die "Module::Load: invalid package name '$dst'\n";
+    eval "package $dst;Module::Load::autoload(\$src, \@exp);";
     $@ && die "$@";
 }
 
