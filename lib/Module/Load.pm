@@ -4,7 +4,7 @@ use strict;
 use warnings;
 use File::Spec ();
 
-our $VERSION = '0.38';
+our $VERSION = '0.40';
 
 
 sub import {

@@ -1,3 +1,7 @@
+0.40    Mon 14 Dec 09:49:08 GMT 2026
+* _to_file: drop every leading empty name element
+* load_remote: do not interpolate the module name and imports
+
 0.38    Sun 13 Dec 21:42:47 GMT 2026
 * Fixed typos (https://github.com/jib/module-load/pull/8)
 * Fix the dumpxs subtest, which fails when perl links Data::Dumper statically
